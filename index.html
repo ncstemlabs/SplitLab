@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="SplitLab is a fast, private swim workout builder, pace calculator and split generator." />
+    <meta name="theme-color" content="#F5F5F7" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>SplitLab — Swim Split &amp; Pace Generator</title>
+    <script>
+      // Apply the saved or system appearance before first paint to avoid a theme flash.
+      (function () {
+        try {
+          var pref = null;
+          try {
+            var raw = localStorage.getItem('splitlab.prefs.v1');
+            if (raw) {
+              var parsed = JSON.parse(raw);
+              if (parsed && (parsed.theme === 'light' || parsed.theme === 'dark')) pref = parsed.theme;
+            }
+          } catch (e) {}
+          var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = pref || (dark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0C0C0E' : '#F5F5F7');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
